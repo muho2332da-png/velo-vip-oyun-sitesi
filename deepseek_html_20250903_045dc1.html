@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Oyun Item Pazarı</title>
+    <style>
+        body { 
+            background: #0d0d14; 
+            color: #fff; 
+            font-family: 'Exo 2', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .vip-header { 
+            background: #1a1a2e; 
+            padding: 15px 0; 
+            border-bottom: 2px solid #8a2be2; 
+        }
+        .search-box { 
+            background: #2d2d4e; 
+            border: none; 
+            color: white; 
+            border-radius: 20px; 
+            padding: 10px 20px; 
+            width: 100%; 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="vip-header">
+        <div class="container">
+            <input type="text" class="search-box" placeholder="🔍 Item, oyun veya mağaza ara...">
+            <button onclick="urunleriYukle()">Ürünleri Getir</button>
+        </div>
+    </header>
+
+    <div id="urunler-container"></div>
+
+    <script>
+        async function urunleriYukle() {
+            try {
+                const response = await fetch('/_functions/vipSistem', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ islem: 'urunleriGetir' })
+                });
+                
+                const sonuc = await response.json();
+                urunleriGoster(sonuc);
+            } catch (error) {
+                console.error('Hata:', error);
+            }
+        }
+
+        function urunleriGoster(urunler) {
+            const container = document.getElementById('urunler-container');
+            container.innerHTML = urunler.map(urun => `
+                <div style="background:#2d2d4e; padding:15px; margin:10px; border-radius:10px;">
+                    <h3>${urun.adi}</h3>
+                    <p>Fiyat: ${urun.fiyat} TL</p>
+                    <button onclick="sepeteEkle('${urun._id}')">Sepete Ekle</button>
+                </div>
+            `).join('');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+velo-vip-oyun-sitesi/
+├── 📁 backend/
+│   ├── 🗎 vipSistem.jsw
+│   ├── 🗎 veritabaniYonetici.jsw
+│   ├── 🗎 apiEntegrasyonu.jsw
+│   └── 🗎 odemeSistemi.jsw
+├── 📁 public/
+│   ├── 🗎 index.html
+│   ├── 🗎 urunler.html
+│   └── 🗎 admin.html
+├── 📁 utilities/
+│   ├── 🗎 constants.js
+│   └── 🗎 helpers.js
+├── 📁 styles/
+│   ├── 🗎 main.css
+│   └── 🗎 responsive.css
+├── 🗎 .gitignore
+└── 🗎 README.md

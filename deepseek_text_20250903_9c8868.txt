@@ -1,0 +1,14 @@
+# Gizli dosyalar
+.wix/
+secrets.js
+*.env
+
+# Bağımlılıklar
+node_modules/
+
+# Loglar
+*.log
+
+# IDE dosyaları
+.vscode/
+.idea/

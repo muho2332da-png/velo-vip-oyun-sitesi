@@ -1,0 +1,39 @@
+/* Ana stil dosyası */
+:root {
+    --koyu-arkaplan: #0d0d14;
+    --header-arkaplan: #1a1a2e;
+    --mavi-aksiyon: #00ccff;
+    --mor-aksiyon: #8a2be2;
+    --yesil-aksiyon: #00ff7f;
+}
+
+body {
+    background: var(--koyu-arkaplan);
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.vip-header {
+    background: var(--header-arkaplan);
+    padding: 15px 0;
+    border-bottom: 2px solid var(--mor-aksiyon);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.urun-karti {
+    background: var(--header-arkaplan);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #2d2d4e;
+    transition: transform 0.3s ease;
+}
+
+.urun-karti:hover {
+    transform: translateY(-5px);
+    border-color: var(--mavi-aksiyon);
+}
